@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>شومان | اطلب أكلك أونلاين</title>
+<meta name="description" content="منيو شومان: برجر وساندوتشات ووجبات. اطلب أونلاين وأرسل طلبك على واتساب في ثواني.">
+<meta property="og:title" content="شومان | اطلب أكلك أونلاين">
+<meta property="og:description" content="برجر وساندوتشات ووجبات. اطلب وأرسل على واتساب.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=70">
+<meta name="theme-color" content="#d62828">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Restaurant","name":"شومان","servesCuisine":"Burgers","menu":"./","priceRange":"$"}</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="wrap"><div class="logo" id="logo"></div><span class="status" id="status" role="status"></span></div></header>
+<section class="hero"><div class="wrap"><h1>برجر طازج، يوصلك سخن</h1><p>اختار وجبتك، وابعت الطلب على واتساب في ثواني.</p></div></section>
+<div class="tools"><div class="wrap">
+<input class="search" id="q" type="search" placeholder="ابحث في المنيو..." aria-label="ابحث في المنيو">
+<div class="chips" id="chips" role="tablist" aria-label="أقسام المنيو"></div></div></div>
+<main class="wrap"><div class="grid" id="grid" aria-live="polite"></div></main>
+<footer>© <span id="yr"></span> <span id="brandFoot"></span> — الدفع كاش عند الاستلام</footer>
+
+<div class="bar"><button id="openCart" aria-haspopup="dialog"><span>🛒 السلة <span class="n" id="cnt">0</span></span><span id="barTotal">0</span></button></div>
+<div class="bd" id="bd"></div>
+
+<aside class="panel drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="dt" inert>
+<div class="ph"><span id="dt">سلتك</span><button class="x" data-close aria-label="إغلاق">✕</button></div>
+<div class="pb">
+<div id="lines"></div>
+<form id="form" novalidate autocomplete="on">
+<label>الاسم<input type="text" name="name" autocomplete="name" required></label>
+<label>رقم الموبايل<input type="tel" name="phone" inputmode="numeric" autocomplete="tel" placeholder="01xxxxxxxxx" required></label>
+<div class="seg" role="radiogroup" aria-label="طريقة الاستلام">
+<label><input type="radio" name="ful" value="delivery" checked>🛵 توصيل</label>
+<label><input type="radio" name="ful" value="pickup">🏪 استلام من المطعم</label></div>
+<div id="dl" style="display:grid;gap:10px">
+<label>المنطقة<select name="area" id="area"></select></label>
+<label>العنوان بالتفصيل<input type="text" name="address" autocomplete="street-address"></label>
+<button type="button" class="loc" id="loc">📍 شارك موقعي على الخريطة</button></div>
+<label>ملاحظات على الطلب (اختياري)<textarea name="notes" rows="2"></textarea></label>
+<div class="sum"><div><span>المنتجات</span><span id="sub"></span></div><div><span>التوصيل</span><span id="fee"></span></div><div class="tot"><span>الإجمالي</span><span id="total"></span></div></div>
+<div class="hint" id="hint" role="alert"></div>
+<button class="send" id="send" type="submit">إرسال الطلب على واتساب</button>
+</form></div>
+</aside>
+
+<aside class="panel sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="st" inert>
+<div class="ph"><span id="st"></span><button class="x" data-close aria-label="إغلاق">✕</button></div>
+<div class="pb"><p id="sd" style="color:var(--mut);margin-bottom:8px"></p><div id="exs"></div>
+<label style="margin-top:12px">ملاحظة على الصنف (مثلاً: من غير بصل)<input type="text" id="inote" maxlength="80"></label></div>
+<div class="foot"><button class="send" id="sadd" style="width:100%"></button></div>
+</aside>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ترتيب الملفات مهم: الإعدادات ثم المنيو ثم المنطق -->
+<script src="config.js"></script>
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
